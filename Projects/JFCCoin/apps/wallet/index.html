@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JFC Wallet — Infinate Crypto Ltd</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">INFINATE CRYPTO LTD</span>
+        <h1>JFC Coin Wallet</h1>
+      </div>
+      <select id="networkSelect" aria-label="Select Network">
+        <option value="11155111">Ethereum Sepolia (11155111)</option>
+        <option value="1337">Local Geth Dev (1337)</option>
+      </select>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div>
+          <span class="label">Wallet Address</span>
+          <p id="walletAddress" class="mono">Not connected</p>
+        </div>
+        <button id="connectBtn" class="btn-primary" type="button">Connect MetaMask</button>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="label">JFC Balance</span>
+          <strong id="jfcBalance">0.0000 JFC</strong>
+        </div>
+        <div class="metric">
+          <span class="label">Native Gas Balance</span>
+          <strong id="ethBalance">0.0000 ETH</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn-secondary" type="button">Refresh Balances</button>
+        <button id="watchBtn" class="btn-secondary" type="button">Add JFC to MetaMask</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Send JFC</h2>
+      <form id="transferForm">
+        <label>
+          <span>Recipient Address</span>
+          <input id="recipientInput" type="text" placeholder="0x..." required>
+        </label>
+        <label>
+          <span>Amount (JFC)</span>
+          <input id="amountInput" type="number" step="any" min="0" placeholder="10.0" required>
+        </label>
+        <button id="sendBtn" class="btn-primary" type="submit">Send JFC</button>
+      </form>
+      <p id="statusMsg" class="status">Ready. Connect MetaMask to inspect balances or sign transfers.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

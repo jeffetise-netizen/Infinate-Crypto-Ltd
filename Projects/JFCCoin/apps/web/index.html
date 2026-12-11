@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>JFC Coin</title>
+
+<link
+rel="stylesheet"
+href="./css/style.css">
+
+</head>
+
+<body>
+
+<h1>JFC Coin</h1>
+
+<p>
+Contract:
+0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3
+</p>
+
+<button onclick="connectWallet()">
+Connect MetaMask
+</button>
+
+<button onclick="openExplorer()">
+Open Etherscan
+</button>
+
+<p>
+Wallet:
+<span id="wallet">
+Not Connected
+</span>
+</p>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+
+<script
+type="module"
+src="./js/app.js">
+</script>
+
+</body>
+
+</html>

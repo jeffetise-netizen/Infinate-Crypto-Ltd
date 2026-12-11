@@ -1,0 +1,7 @@
+{
+  "name": "@jfccoin/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart contract sources for JFC Coin, JFC Token V2, and JFC Genesis Pass",
+  "license": "MIT"
+}

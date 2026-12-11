@@ -1,0 +1,7 @@
+{
+  "network": "Ethereum Sepolia Testnet",
+  "chainId": 11155111,
+  "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+  "contractAddress": "0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3",
+  "deployer": "0x8b76f19C87851C0aEE5c88472fa37dB4063F16f5"
+}

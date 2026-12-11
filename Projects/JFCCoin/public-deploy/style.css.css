@@ -1,0 +1,6 @@
+/* Base theme overrides for JFC Coin web view */
+body {
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}

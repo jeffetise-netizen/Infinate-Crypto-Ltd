@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/InfinateCrypto/Projects/JFCCoin/apps/explorer/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JFC Explorer — Infinate Crypto Ltd</title>
+  <link rel="stylesheet" href="./JFC Explorer — Infinate Crypto Ltd_files/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">INFINATE CRYPTO LTD</span>
+        <h1>JFC Block &amp; Token Explorer</h1>
+      </div>
+      <div class="controls">
+        <select id="rpcSelect" aria-label="Select RPC">
+          <option value="https://ethereum-sepolia-rpc.publicnode.com|0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3">Ethereum Sepolia</option>
+          <option value="http://127.0.0.1:8545|0x3A220f351252089D385b29beca14e27F204c296A">Local Geth (1337)</option>
+        </select>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="card"><span class="label">Chain ID</span><strong id="chainId">11155111</strong></div>
+      <div class="card"><span class="label">Latest Block</span><strong id="latestBlock">12258653</strong></div>
+      <div class="card"><span class="label">JFC Total Supply</span><strong id="totalSupply">1,000,000 JFC</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Lookup Address JFC Balance</h2>
+      <div class="lookup">
+        <input id="addressInput" type="text" placeholder="0x8b76f19C87851C0aEE5c88472fa37dB4063F16f5">
+        <button id="lookupBtn" type="button">Check</button>
+      </div>
+      <p id="lookupResult" class="mono muted">0x3A220f351252089D385b29beca14e27F204c296A -&gt; 0.0 JFC | 0.000502 ETH</p>
+    </section>
+
+    <section class="card">
+      <h2>Recent Blocks</h2>
+      <div id="blocksList" class="list"><div class="block-row"><span>Block #12258653 · 149 txs</span><span class="mono muted">0x11c80226f7dd...</span></div><div class="block-row"><span>Block #12258652 · 86 txs</span><span class="mono muted">0x637134fb729e...</span></div><div class="block-row"><span>Block #12258651 · 147 txs</span><span class="mono muted">0xf2a0d1d8490a...</span></div><div class="block-row"><span>Block #12258650 · 82 txs</span><span class="mono muted">0xa5f099d1a50d...</span></div><div class="block-row"><span>Block #12258649 · 67 txs</span><span class="mono muted">0xe407a1ca1b9e...</span></div></div>
+    </section>
+  </main>
+
+  <script src="./JFC Explorer — Infinate Crypto Ltd_files/ethers.umd.min.js.download"></script>
+  <script src="./JFC Explorer — Infinate Crypto Ltd_files/app.js"></script>
+
+
+</body></html>

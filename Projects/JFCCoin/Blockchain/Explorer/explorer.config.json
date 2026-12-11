@@ -1,0 +1,13 @@
+{
+  "explorers": {
+    "11155111": {
+      "name": "Sepolia Etherscan",
+      "baseUrl": "https://sepolia.etherscan.io",
+      "tokenUrl": "https://sepolia.etherscan.io/token/0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3"
+    },
+    "1337": {
+      "name": "Local JFC Explorer",
+      "baseUrl": "../../apps/explorer/index.html"
+    }
+  }
+}

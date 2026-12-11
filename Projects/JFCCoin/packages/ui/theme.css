@@ -1,0 +1,40 @@
+:root {
+  --jfc-bg: #0b1120;
+  --jfc-surface: #111c33;
+  --jfc-border: #1e293b;
+  --jfc-primary: #10b981;
+  --jfc-accent: #f59e0b;
+  --jfc-text: #f8fafc;
+  --jfc-muted: #94a3b8;
+}
+
+body.jfc-theme {
+  margin: 0;
+  background: radial-gradient(circle at top right, #13213e 0%, var(--jfc-bg) 55%);
+  color: var(--jfc-text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.jfc-card {
+  background: var(--jfc-surface);
+  border: 1px solid var(--jfc-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.jfc-btn {
+  background: var(--jfc-primary);
+  color: #04130d;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jfc-btn-secondary {
+  background: transparent;
+  color: var(--jfc-text);
+  border: 1px solid var(--jfc-border);
+}

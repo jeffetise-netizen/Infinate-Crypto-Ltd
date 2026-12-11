@@ -1,0 +1,9 @@
+{
+  "program": "JFC Staking Schedule (Simulation)",
+  "token": "JFC",
+  "tiers": [
+    { "lockDays": 30, "aprBps": 400 },
+    { "lockDays": 90, "aprBps": 850 },
+    { "lockDays": 180, "aprBps": 1200 }
+  ]
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+JFC Wallet v2
+</title>
+
+<style>
+
+body{
+    background:#0b1120;
+    color:white;
+    font-family:Arial;
+    padding:30px;
+}
+
+.card{
+    max-width:700px;
+    margin:auto;
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo-section">
+
+<img
+src="Assets/Logos/Designer (4).png"
+alt="INFINATE CRYPTO LTD"
+class="logo" style="max-width:96px;border-radius:12px;">
+
+<h1>
+INFINATE CRYPTO LTD™
+</h1>
+
+<p class="tagline">
+
+ONE COIN • MANY CHAINS • INFINITE POSSIBILITIES
+
+</p>
+
+</div>
+
+<div class="dashboard">
+
+    <div class="info-card">
+
+        <h3>Wallet Address</h3>
+
+        <p id="walletAddress">
+
+            Not Connected
+
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>Network</h3>
+
+        <p id="networkStatus">
+
+            Not Connected
+
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>JFC Balance</h3>
+
+        <p id="jfcBalance">
+
+            0.0000
+
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>ETH Balance</h3>
+
+        <p id="ethBalance">
+
+            0.0000
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="wallet-actions">
+
+    <button id="connectBtn">
+
+        Connect MetaMask
+
+    </button>
+
+    <button id="watchBtn">
+
+        Add JFC
+
+    </button>
+
+    <button id="etherscanBtn">
+
+        Open Etherscan
+
+    </button>
+
+</div>
+
+<p id="status">
+
+Ready
+
+</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>

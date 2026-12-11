@@ -1,0 +1,7 @@
+{
+  "network": "Ethereum Mainnet",
+  "chainId": 1,
+  "rpcEnv": "ETHEREUM_MAINNET_RPC_URL",
+  "jfcTokenAddress": null,
+  "status": "NOT_DEPLOYED_PENDING_AUDIT"
+}

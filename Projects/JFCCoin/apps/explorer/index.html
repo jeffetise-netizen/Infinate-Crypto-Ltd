@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JFC Explorer — Infinate Crypto Ltd</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <span class="eyebrow">INFINATE CRYPTO LTD</span>
+        <h1>JFC Block & Token Explorer</h1>
+      </div>
+      <div class="controls">
+        <select id="rpcSelect" aria-label="Select RPC">
+          <option value="https://ethereum-sepolia-rpc.publicnode.com|0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3">Ethereum Sepolia</option>
+          <option value="http://127.0.0.1:8545|0x3A220f351252089D385b29beca14e27F204c296A">Local Geth (1337)</option>
+        </select>
+        <button id="refreshBtn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="card"><span class="label">Chain ID</span><strong id="chainId">—</strong></div>
+      <div class="card"><span class="label">Latest Block</span><strong id="latestBlock">—</strong></div>
+      <div class="card"><span class="label">JFC Total Supply</span><strong id="totalSupply">—</strong></div>
+    </section>
+
+    <section class="card">
+      <h2>Lookup Address JFC Balance</h2>
+      <div class="lookup">
+        <input id="addressInput" type="text" placeholder="0x8b76f19C87851C0aEE5c88472fa37dB4063F16f5">
+        <button id="lookupBtn" type="button">Check</button>
+      </div>
+      <p id="lookupResult" class="mono muted">Enter an address to read on-chain JFC and native balances.</p>
+    </section>
+
+    <section class="card">
+      <h2>Recent Blocks</h2>
+      <div id="blocksList" class="list">Loading…</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

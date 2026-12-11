@@ -1,0 +1,18 @@
+{
+    "project":  "Infinate Crypto Ltd",
+    "contract":  "JFCCoin",
+    "tokenName":  "JFC Coin",
+    "tokenSymbol":  "JFC",
+    "decimals":  18,
+    "totalSupply":  "1000000000000000000000000",
+    "chainId":  11155111,
+    "network":  "Ethereum Sepolia Testnet",
+    "contractAddress":  "0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3",
+    "deployer":  "0x8b76f19C87851C0aEE5c88472fa37dB4063F16f5",
+    "transactionHash":  "0x8defc3ed52ab2271fad941e82c1142bf08e26bbd7a183c8000aadb61d739a3ae",
+    "deploymentBlock":  12224430,
+    "deployedAt":  "2026-11-27T16:29:16.433Z",
+    "explorerUrl":  "https://sepolia.etherscan.io/address/0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3",
+    "treasuryHolder":  "0x234CE19a5d5c1981a667370fa95103481BA618Ee",
+    "treasuryTransferTx":  "0x930f11d882a8b76a5195e1d2b2852090389cb9cee265b89b79233aaf7da1c817"
+}

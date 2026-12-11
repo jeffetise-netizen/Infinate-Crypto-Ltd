@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "contractAddress": "0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3",
+  "artifact": "artifacts/JFCCoin.json"
+}

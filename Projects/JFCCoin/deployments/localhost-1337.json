@@ -1,0 +1,18 @@
+{
+  "project": "Infinate Crypto Ltd",
+  "contract": "JFCCoin",
+  "tokenName": "JFC Coin",
+  "tokenSymbol": "JFC",
+  "decimals": 18,
+  "totalSupply": "1000000000000000000000000",
+  "chainId": 1337,
+  "network": "Local Geth Development",
+  "contractAddress": "0x3A220f351252089D385b29beca14e27F204c296A",
+  "deployer": "0x71562b71999873db5b286df957af199ec94617f7",
+  "transactionHash": "0x206b02e746c4fcb0d03804f289734b0ce6b2ea6f75f23c85b252edeac435d1b7",
+  "deploymentBlock": 1,
+  "compilerVersion": "0.8.36+commit.8a079791.Emscripten.clang",
+  "deployedAt": "2026-11-25T00:25:31.931Z",
+  "deploymentStatus": "LOCAL_TEST_DEPLOYMENT_ONLY",
+  "explorerVerified": false
+}

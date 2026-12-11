@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinate Crypto Ltd — JFC Coin Wallet</title>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 2rem; }
+    .card { max-width: 540px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.75rem; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+    .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-top: 1rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.65rem; margin-top: 0.35rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+    button { margin-top: 1rem; padding: 0.7rem 1.1rem; border: none; border-radius: 8px; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #334155; margin-left: 0.5rem; }
+    .stat { background: #0f172a; padding: 0.9rem; border-radius: 8px; margin-top: 1rem; font-family: monospace; font-size: 0.9rem; word-break: break-all; }
+    .status { margin-top: 1rem; font-size: 0.9rem; color: #38bdf8; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>INFINATE CRYPTO LTD</h1>
+    
+<div class="sub">
+JFC Coin (JFC) · Ethereum Sepolia
+</div>
+<button id="connectBtn"> 
+Connect MetaMask 
+</button>
+<button id="watchBtn" class="secondary">
+Add JFC To MetaMask
+</button>
+<button id="etherscanBtn"class="secondary">
+Open Etherscan
+</button>
+
+<div class="stat">
+
+<div>
+<strong>Contract:</strong>
+0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3
+</div>
+
+<div id="networkInfo">
+Network: Not Connected
+</div>
+
+<div id="walletInfo">
+Wallet: Not connected
+</div>
+
+<div id="balanceInfo">
+Balance: 0 JFC
+</div>
+
+  </div>
+    <label>Recipient Address (0x...)</label>
+    <input id="toInput" placeholder="0x3B920164B40723034917575541A281CC639a19AE" />
+
+    <label>Amount (JFC)</label>
+    <input id="amountInput" type="number" step="any" placeholder="0.05" />
+
+    <button id="sendBtn">Send JFC On-Chain</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <script>
+    const TOKEN_ADDRESS = "0xb9Feb41565468F5081507E3f68fBc8Baead2e7f3";
+    const CHAIN_ID = "0xaa36a7";
+    const ABI = [
+      "function balanceOf(address) view returns (uint256)",
+      "function transfer(address to, uint256 amount) returns (bool)"
+    ];
+
+    let provider, signer, contract;
+
+    async function refreshBalance() {
+      if (!signer || !contract) return;
+      const addr = await signer.getAddress();
+      const bal = await contract.balanceOf(addr);
+      document.getElementById("walletInfo").textContent = "Wallet: " + addr;
+      document.getElementById("balanceInfo").textContent = "Balance: " + ethers.formatUnits(bal, 18) + " JFC";
+      const network = await provider.getNetwork();document.getElementById("networkInfo").textContent ="Network: Chain " + network.chainId;
+    };
+
+    document.getElementById("connectBtn").onclick = async () => {
+
+    try {
+
+        if (!window.ethereum) {
+
+            document.getElementById(
+                "status"
+            ).textContent =
+            "MetaMask is not installed.";
+
+            return;
+        }
+
+        await window.ethereum.request({
+            method: "eth_requestAccounts"
+        });
+
+        provider =
+            new ethers.BrowserProvider(
+                window.ethereum
+            );
+
+        signer =
+            await provider.getSigner();
+
+        const network =
+            await provider.getNetwork();
+
+        if (
+            network.chainId !==
+            11155111n
+        ) {
+
+            document.getElementById(
+                "status"
+            ).textContent =
+            "Please switch MetaMask to Sepolia";
+
+            return;
+        }
+
+        contract =
+            new ethers.Contract(
+                TOKEN_ADDRESS,
+                ABI,
+                signer
+            );
+
+        await refreshBalance();
+
+        document.getElementById(
+            "status"
+        ).textContent =
+        "Connected to Sepolia";
+
+    }
+
+    catch(err) {
+
+        document.getElementById(
+            "status"
+        ).textContent =
+        err.message;
+
+        console.error(err);
+    }
+
+};
+
+document.getElementById(
+    "watchBtn"
+).onclick = async () => {
+
+    try {
+
+        await window.ethereum.request({
+
+            method:
+            "wallet_watchAsset",
+
+            params: {
+
+                type: "ERC20",
+
+                options: {
+
+                    address:
+                    TOKEN_ADDRESS,
+
+                    symbol:
+                    "JFC",
+
+                    decimals:
+                    18
+
+                }
+            }
+        });
+
+    }
+
+    catch(err) {
+
+        console.error(err);
+
+    }
+
+};
+document.getElementById("etherscanBtn").onclick = () => {
+
+    window.open(
+        "https://sepolia.etherscan.io/address/" +
+        TOKEN_ADDRESS,
+        "_blank"
+    );
+
+};
+
+};
+
+    document.getElementById("sendBtn").onclick = async () => {
+      try {
+        if (!contract) return alert("Connect MetaMask first.");
+        const to = document.getElementById("toInput").value.trim();
+        const amt = document.getElementById("amountInput").value.trim();
+        document.getElementById("status").textContent = "Confirm transaction in MetaMask...";
+        const tx = await contract.transfer(to, ethers.parseUnits(amt, 18));
+        document.getElementById("status").textContent = "Submitted: " + tx.hash;
+        await tx.wait();
+        await refreshBalance();
+        document.getElementById("status").textContent = "Confirmed! Tx: " + tx.hash;
+      } catch (err) {
+    document.getElementById("status").textContent =
+        "Error: " + (err.shortMessage || err.message);
+}
+
+};
+<div id="status" class="status"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>

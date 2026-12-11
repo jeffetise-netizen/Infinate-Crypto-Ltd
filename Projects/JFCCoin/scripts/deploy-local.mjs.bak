@@ -1,0 +1,39 @@
+import { ethers } from "ethers";
+
+async function main() {
+    const provider = new ethers.JsonRpcProvider(
+        "http://127.0.0.1:8545"
+    );
+
+    const signer = await provider.getSigner();
+
+    console.log("Deploying from:");
+    console.log(await signer.getAddress());
+
+    const artifact = await import(
+        "../artifacts/contracts/JFCCoin.sol/JFCCoin.json",
+        { with: { type: "json" } }
+    );
+
+    const Factory = new ethers.ContractFactory(
+        artifact.default.abi,
+        artifact.default.bytecode,
+        signer
+    );
+
+    const token = await Factory.deploy(
+        await signer.getAddress()
+    );
+
+    await token.waitForDeployment();
+
+    const address = await token.getAddress();
+
+    console.log("JFCCoin deployed to:");
+    console.log(address);
+}
+
+main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+});
